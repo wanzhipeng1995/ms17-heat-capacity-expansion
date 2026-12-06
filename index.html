@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>热容与热膨胀:杜隆–珀替、爱因斯坦、德拜 · 非简谐振动 · 复合材料与釉层</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* 布局:页头 + 8 个步骤;主画布(全宽);副画布 | 本步讲解(要点 + 推理链 + 试一试);控制;名词解释;原理与公式。 */
+:root{
+  --bg:#F1F1F5; --surface:#FFFFFF; --surface-2:#F5F5F9; --ink:#191A24; --muted:#5E6072; --line:#D8D9E3;
+  --accent:#4C3FB8; --accent-ink:#FFFFFF; --accent-soft:#E7E4FA;
+  --atom:#3B3D52; --pos:#E03131; --neg:#1C7ED6; --wave:#4C3FB8; --c1:#E8590C; --c2:#2B8A3E; --c3:#C2255C; --gap:#E03131;
+  --grid:rgba(25,26,36,.08); --tick:rgba(25,26,36,.45); --pill:rgba(255,255,255,.93); --canvas:#FBFBFD;
+  --f-ui:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  --f-num:ui-monospace,"SF Mono","Cascadia Mono",Consolas,"Roboto Mono",Menlo,monospace;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0E0E14; --surface:#16161F; --surface-2:#1C1C27; --ink:#E6E6F0; --muted:#9A9CB2; --line:#2B2C3A;
+  --accent:#A89BFF; --accent-ink:#0E0E14; --accent-soft:#25213F;
+  --atom:#C9CBE0; --pos:#FF6B6B; --neg:#74C0FC; --wave:#A89BFF; --c1:#FFA94D; --c2:#69DB7C; --c3:#F783AC; --gap:#FF6B6B;
+  --grid:rgba(230,230,240,.07); --tick:rgba(230,230,240,.45); --pill:rgba(22,22,31,.93); --canvas:#12121A;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0E0E14; --surface:#16161F; --surface-2:#1C1C27; --ink:#E6E6F0; --muted:#9A9CB2; --line:#2B2C3A;
+  --accent:#A89BFF; --accent-ink:#0E0E14; --accent-soft:#25213F;
+  --atom:#C9CBE0; --pos:#FF6B6B; --neg:#74C0FC; --wave:#A89BFF; --c1:#FFA94D; --c2:#69DB7C; --c3:#F783AC; --gap:#FF6B6B;
+  --grid:rgba(230,230,240,.07); --tick:rgba(230,230,240,.45); --pill:rgba(22,22,31,.93); --canvas:#12121A;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{background:var(--bg);color:var(--ink);margin:0}
+body{font-family:var(--f-ui);font-size:15px;line-height:1.6}
+.wrap{max-width:1320px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+header{display:flex;flex-direction:column;gap:10px}
+.eyebrow{font-size:12px;letter-spacing:.14em;color:var(--muted);margin:0 0 4px}
+h1{font-size:clamp(24px,3.2vw,34px);line-height:1.15;margin:0;font-weight:750}
+.lede{margin:6px 0 0;color:var(--muted);max-width:86ch}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:7px 12px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;line-height:1.25}
+.tab small{font-size:11.5px;color:var(--muted)}
+.tab:hover{border-color:var(--accent)}
+.tab[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent)}
+button:focus-visible,input:focus-visible,summary:focus-visible,canvas:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;min-width:0;display:flex;flex-direction:column}
+.panel-head{display:flex;justify-content:space-between;align-items:baseline;gap:6px 12px;padding:10px 14px 8px;flex-wrap:wrap}
+.panel-head b{font-size:14px;font-weight:650}
+.panel-head span{font-size:12px;color:var(--muted)}
+.cv{position:relative;width:100%;background:var(--canvas)}
+.cv canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#aBox{aspect-ratio:2.5/1;min-height:240px}
+#bBox{aspect-ratio:1.3/1}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px 16px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.card h2{font-size:13px;margin:0;color:var(--muted);font-weight:600;letter-spacing:.06em}
+.lesson h3{margin:0;font-size:17px}
+.lesson p{margin:0;font-size:14.5px}
+.lesson ul,.lesson ol{margin:0;padding-left:20px;font-size:14px}
+.lesson li+li{margin-top:3px}
+.chain{border-left:3px solid var(--accent);padding:6px 0 6px 12px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.chain .q{font-family:"Times New Roman",Times,serif;font-size:16px;background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:4px 8px;overflow-x:auto;white-space:nowrap}
+.chain .q small{font-family:var(--f-ui);font-size:12px;color:var(--muted);margin-left:8px}
+.try{background:var(--accent-soft);border-radius:8px;padding:8px 12px;font-size:14px}
+.try b{color:var(--accent)}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 20px;align-items:end}
+.field{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center}
+.field label{font-size:13.5px}
+.field output{font-family:var(--f-num);font-size:13px;font-weight:600}
+.field input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent);margin:0}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{font:inherit;font-size:14px;border-radius:8px;padding:7px 12px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.read{font-family:var(--f-num);font-size:13.5px;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:8px 12px;white-space:pre-wrap}
+.term{border-bottom:1.5px dotted var(--accent);cursor:help}
+.tip{position:fixed;z-index:50;max-width:min(340px,calc(100vw - 24px));background:var(--surface);color:var(--ink);border:1px solid var(--accent);border-radius:8px;padding:9px 11px;font-size:13.5px;line-height:1.55;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.tip b{color:var(--accent)}
+.gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.gloss div{border:1px solid var(--line);border-radius:8px;padding:9px 12px;background:var(--surface-2);font-size:13.5px}
+.gloss div b{display:block;color:var(--accent);margin-bottom:2px}
+details.theory{background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+details.theory>summary{cursor:pointer;padding:14px 16px;font-weight:650;list-style:none;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+details.theory>summary::-webkit-details-marker{display:none}
+details.theory>summary::before{content:"";width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);transition:transform .15s}
+details.theory[open]>summary::before{transform:rotate(45deg)}
+details.theory>summary span{font-weight:400;color:var(--muted);font-size:13px}
+.tb{padding:0 16px 20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 32px}
+.tb h3{font-size:15px;margin:0 0 6px}
+.tb p{margin:0 0 8px}
+.eq{font-family:"Times New Roman",Times,serif;font-size:17px;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:6px 0 10px;overflow-x:auto;white-space:nowrap}
+@media (max-width:900px){.pair,.tb{grid-template-columns:minmax(0,1fr)} #aBox{aspect-ratio:1.6/1} .tab{flex:1 1 calc(50% - 8px)}}
+</style>
+</head>
+<body>
+<style>
+.ctab{border-collapse:collapse;font-size:12.5px;width:100%;margin:6px 0}
+.ctab th,.ctab td{border:1px solid var(--line);padding:2px 6px;text-align:center}
+.ctab th{background:var(--surface-2);color:var(--muted);font-weight:600}
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <p class="eyebrow">无机材料物理性能 · 关振铎 第4章 4.1 无机材料的热容 · 4.2 无机材料的热膨胀 · 交互演示</p>
+      <h1>热从哪里来、到哪里去:热容与热膨胀的微观图像</h1>
+      <p class="lede">固体吸热,本质上是原子在平衡位置附近的振动加剧。<b>热容</b>问的是“升高 1 K 需要多少能量”:经典理论给出常数 3R(杜隆–珀替),量子理论(爱因斯坦、德拜)解释了低温下为什么热容趋于零、且 ∝ T³。<b>热膨胀</b>问的是“原子的平均间距为什么随温度增大”:关键是原子间势能曲线<b>不对称</b>(非简谐),只有简谐振动就没有热膨胀。最后是复合材料(特纳、克尔纳公式)和陶瓷釉层里由热膨胀失配产生的内应力。</p>
+    </div>
+    <div class="tabs" role="group" aria-label="步骤" id="tabs"></div>
+  </header>
+
+  <section class="panel">
+    <div class="panel-head"><b id="aTitle"></b><span id="aSub"></span></div>
+    <div class="cv" id="aBox"><canvas id="cvA"></canvas></div>
+  </section>
+
+  <section class="pair">
+    <div class="panel">
+      <div class="panel-head"><b id="bTitle"></b><span id="bSub"></span></div>
+      <div class="cv" id="bBox"><canvas id="cvB"></canvas></div>
+    </div>
+    <div class="card lesson" id="lesson"></div>
+  </section>
+
+  <section class="card">
+    <h2>控制</h2>
+    <div class="ctl" id="ctl"></div>
+    <div class="btns" id="btns"></div>
+    <div class="read" id="read" hidden></div>
+  </section>
+
+  <section class="card">
+    <h2>名词解释(正文里带虚线下划线的词可以点开)</h2>
+    <div class="gloss" id="gloss"></div>
+  </section>
+
+  <details class="theory">
+    <summary>本页公式汇总<span>热容 · 热膨胀 · 内应力</span></summary>
+    <div class="tb">
+      <section><h3>热容</h3><div class="eq">C = dQ/dT;Cp − Cv = α_v² V₀ T/β(β 为压缩系数)
+杜隆–珀替:Cv = 3R ≈ 25 J/(mol·K);柯普:化合物热容 = 各原子热容之和
+爱因斯坦:Cv = 3Nk f_E(θ_E/T),f_E(x) = x²eˣ/(eˣ − 1)²;低温 ∝ e^(−θ_E/T)
+德拜:Cv = 9R(T/θ_D)³∫₀^(θ_D/T) x⁴eˣ/(eˣ−1)² dx;T ≪ θ_D:Cv = (12π⁴/5)R(T/θ_D)³</div></section>
+      <section><h3>热膨胀</h3><div class="eq">α_l = (1/l₀)(Δl/ΔT);α_v ≈ 3α_l;各向异性:α_v ≈ α_a + α_b + α_c
+非对称势能 U(δ) = ½βδ² − (1/3)γδ³ ⇒ ⟨δ⟩ = γkT/β²,α = γk/(β²r₀)(常数)
+α 与热容 C_V 随温度变化趋势平行;结合力强、熔点高 → α 小</div></section>
+      <section><h3>多晶与复合材料</h3><div class="eq">内应力 σ_i = K_i(ᾱ_v − α_vi)ΔT;ΣK_i V_i(ᾱ_v − α_vi)ΔT = 0
+特纳:ᾱ = Σ(α_i K_i w_i/ρ_i)/Σ(K_i w_i/ρ_i)
+克尔纳(两相):ᾱ = V₁α₁ + V₂α₂ + V₁V₂(α₂ − α₁)(K₂ − K₁)/[V₁K₁ + V₂K₂ + 3K₁K₂/(4G₁)]</div></section>
+      <section><h3>釉层应力</h3><div class="eq">σ_釉 = E (T₀ − T)(α_釉 − α_坯)(1 − 3j + 6j²),j = 釉厚/坯厚
+α_釉 &lt; α_坯 → 釉受压、强度提高;α_釉 &gt; α_坯 → 釉受拉、龟裂</div></section>
+    </div>
+  </details>
+</div>
+
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const TAU = Math.PI * 2, PI = Math.PI, R = 8.314;
+const GL = {
+  '热容': '使物体温度升高 1 K 所需外界提供的能量,C = dQ/dT;与材料质量、加热过程有关。',
+  '平均热容': '物体从 T₁ 升温到 T₂ 所吸收热量除以温度差;(T₂ − T₁) 越大精度越差,使用时要注意适用温度范围。',
+  '比热容': '一克物质的热容,单位 J/(g·K);一摩尔物质的热容叫摩尔热容 J/(mol·K)。',
+  '定压热容': 'Cp,加热过程在恒压下的热容,测定比较简单。',
+  '恒容热容': 'Cv,加热过程保持体积不变的热容,理论上更重要,可由系统能量变化直接算出;一般 Cp > Cv,差别在较高温度才明显。',
+  '杜隆-珀替定律': '恒压下元素的原子热容约为 25 J/(mol·K);经典能量均分理论的结论,高温符合很好,轻元素(H、B、C、O、F、Si 等)偏低。',
+  '柯普定律': '化合物分子热容等于构成它的各元素原子热容之和。',
+  '能量均分': '经典热力学:每个振动自由度的平均动能和平均位能各为 kT/2,一个原子 3 个自由度共 3kT。',
+  '量子化': '振子的能量只能取 0、ħω、2ħω…(量子数 n = 0, 1, 2…),不能连续取值。',
+  '爱因斯坦模型': '假设每个原子是独立的、以相同角频率 ω 振动的谐振子;低温下热容按指数规律下降,比实验的 T³ 下降得太快。',
+  '爱因斯坦温度': 'θ_E = ħω/k,爱因斯坦模型的特征温度。',
+  '德拜模型': '认为晶格对热容的主要贡献是声频支的长波振动,把晶体近似为连续介质,频谱 0 到 ω_max;低温给出 T³ 定律。',
+  '德拜温度': 'θ_D = ħω_max/k,取决于键强度、弹性模量和熔点;大多数无机材料约为熔点(K)的 0.2–0.5 倍。',
+  '德拜T³定律': '当 T ≪ θ_D 时 Cv = (12π⁴/5) R (T/θ_D)³,T → 0 时与 T³ 成比例并迅速趋于零。',
+  '光频支': '晶格振动中相邻异号离子相对振动的格波,可被红外光激发;一个分子有 n 个原子时有 n − 1 支光频波。',
+  '声频支': '相邻原子同向振动的格波,类似弹性波;低温下对热容和导热起主要作用。',
+  '热膨胀': '物体体积或长度随温度升高而增大的现象。',
+  '线膨胀系数': 'α_l = (1/l₀)(Δl/ΔT),温度升高 1 K 时的相对伸长;无机材料数量级约 10⁻⁵–10⁻⁶/K,一般随温度升高而增大。',
+  '体膨胀系数': 'α_v = (1/V₀)(ΔV/ΔT);各向同性时 α_v ≈ 3α_l,各向异性 α_v ≈ α_a + α_b + α_c。',
+  '非简谐振动': '相邻质点间作用力随位移非线性变化(势能曲线不对称)的振动;热膨胀的根源。',
+  '点阵能曲线': '两质点间势能随距离 r 的变化 U(r),在 r₀ 两侧不对称:斥力一侧陡、引力一侧缓。',
+  '热缺陷': '随温度升高浓度呈指数增加的点缺陷,造成点阵局部畸变,在高温时对某些晶体的膨胀有额外贡献。',
+  '热失配': '复合材料中各相(或各向异性晶体不同方向)的热膨胀系数不同,冷却时产生内应力,严重时导致微裂纹。',
+  '特纳公式': '假设内应力均为纯拉/压应力、忽略界面剪应力,得到的复合材料热膨胀系数公式。',
+  '克尔纳公式': '考虑了界面剪应力(剪切模量 G)的两相材料热膨胀系数公式。',
+  '釉层预压应力': '釉的膨胀系数略小于坯体时,冷却过程中釉层收缩较小而受压,强度提高;反之受拉易龟裂。'
+};
+$('gloss').innerHTML = Object.entries(GL).map(([k, v]) => `<div><b>${k}</b>${v}</div>`).join('');
+const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; document.body.appendChild(tip);
+let tipFor = null;
+function showTip(el) { const t = el.dataset.t; tip.innerHTML = `<b>${t}</b><br>${GL[t] || ''}`; tip.hidden = false; const r = el.getBoundingClientRect(); const tw = tip.offsetWidth, th = tip.offsetHeight; let x = Math.min(window.innerWidth - tw - 12, Math.max(12, r.left)); let y = r.bottom + 6; if (y + th > window.innerHeight - 8) y = r.top - th - 6; tip.style.left = x + 'px'; tip.style.top = y + 'px'; tipFor = el; }
+document.addEventListener('mouseover', e => { const el = e.target.closest('.term'); if (el) showTip(el); });
+document.addEventListener('mouseout', e => { const el = e.target.closest('.term'); if (el && tipFor === el) { tip.hidden = true; tipFor = null; } });
+document.addEventListener('click', e => { const el = e.target.closest('.term'); if (el) { if (tipFor === el && !tip.hidden) { tip.hidden = true; tipFor = null; } else showTip(el); } else if (!e.target.closest('.tip')) { tip.hidden = true; tipFor = null; } });
+
+const T = (w, l) => `<span class="term" data-t="${w}">${l || w}</span>`;
+/* ================= 画布工具 ================= */
+let C = {};
+const VARS = ['bg','surface','surface-2','ink','muted','line','accent','atom','pos','neg','wave','c1','c2','c3','gap','grid','tick','pill','canvas','f-ui','f-num'];
+function readColors() { const cs = getComputedStyle(document.documentElement); VARS.forEach(v => C[v] = cs.getPropertyValue('--' + v).trim()); }
+const cvs = {}; let dpr = 1;
+function setup(id) { const c = $(id); cvs[id] = { c, g: c.getContext('2d'), w: 0, h: 0 }; new ResizeObserver(() => { const r = c.getBoundingClientRect(); dpr = Math.min(devicePixelRatio || 1, 2); Object.assign(cvs[id], { w: r.width, h: r.height }); c.width = Math.round(r.width * dpr); c.height = Math.round(r.height * dpr); }).observe(c.parentElement); }
+['cvA', 'cvB'].forEach(setup);
+function begin(id) { const o = cvs[id]; o.g.setTransform(dpr, 0, 0, dpr, 0, 0); o.g.clearRect(0, 0, o.w, o.h); return o; }
+function arrow(g, x1, y1, x2, y2, col, lw = 2.2) {
+  const L = Math.hypot(x2 - x1, y2 - y1); if (L < 3) return;
+  const a = Math.atan2(y2 - y1, x2 - x1), hs = Math.min(9, L * .45);
+  g.strokeStyle = col; g.fillStyle = col; g.lineWidth = lw;
+  g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2 - Math.cos(a) * hs * .8, y2 - Math.sin(a) * hs * .8); g.stroke();
+  g.beginPath(); g.moveTo(x2, y2); g.lineTo(x2 - Math.cos(a - .45) * hs, y2 - Math.sin(a - .45) * hs); g.lineTo(x2 - Math.cos(a + .45) * hs, y2 - Math.sin(a + .45) * hs); g.closePath(); g.fill();
+}
+function pill(g, txt, x, y, col, align = 'center', size = 12) {
+  g.font = `600 ${size}px ${C['f-ui']}`; const tw = g.measureText(txt).width + 10, h = size + 7;
+  const x0 = align === 'center' ? x - tw / 2 : align === 'right' ? x - tw : x;
+  g.fillStyle = C.pill; g.beginPath(); g.roundRect ? g.roundRect(x0, y - h / 2, tw, h, 4) : g.rect(x0, y - h / 2, tw, h); g.fill();
+  g.fillStyle = col; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(txt, x0 + 5, y + .5);
+}
+function txt(g, s, x, y, col, size = 12, align = 'center', base = 'middle', weight = 500) { g.font = `${weight} ${size}px ${C['f-ui']}`; g.fillStyle = col; g.textAlign = align; g.textBaseline = base; g.fillText(s, x, y); }
+function niceStep(raw) { const p = Math.pow(10, Math.floor(Math.log10(raw))); const f = raw / p; return (f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10) * p; }
+// 通用坐标系
+function axes(g, W, H, o) {
+  const { x0, x1, y0, y1, L = 46, R = 14, T = 14, B = 30, xl = '', yl = '', xt = null } = o;
+  const pw = W - L - R, ph = H - T - B, X = x => L + (x - x0) / (x1 - x0) * pw, Y = y => T + ph - (y - y0) / (y1 - y0) * ph;
+  g.strokeStyle = C.grid; g.lineWidth = 1; g.font = `10.5px ${C['f-num']}`; g.fillStyle = C.muted;
+  const ys = niceStep((y1 - y0) / 5); g.textAlign = 'right'; g.textBaseline = 'middle';
+  for (let y = Math.ceil(y0 / ys) * ys; y <= y1 + 1e-9; y += ys) { g.beginPath(); g.moveTo(L, Y(y)); g.lineTo(L + pw, Y(y)); g.stroke(); g.fillText(+y.toFixed(2) + '', L - 5, Y(y)); }
+  g.textAlign = 'center'; g.textBaseline = 'top';
+  if (xt) xt.forEach(([v, s]) => { g.beginPath(); g.moveTo(X(v), T); g.lineTo(X(v), T + ph); g.stroke(); g.fillText(s, X(v), T + ph + 5); });
+  else { const xs = niceStep((x1 - x0) / 6); for (let x = Math.ceil(x0 / xs) * xs; x <= x1 + 1e-9; x += xs) { g.beginPath(); g.moveTo(X(x), T); g.lineTo(X(x), T + ph); g.stroke(); g.fillText(+x.toFixed(2) + '', X(x), T + ph + 5); } }
+  g.strokeStyle = C.tick; g.beginPath(); g.moveTo(L, T); g.lineTo(L, T + ph); g.lineTo(L + pw, T + ph); g.stroke();
+  g.fillStyle = C.muted; g.font = `11px ${C['f-ui']}`; g.textAlign = 'left'; g.textBaseline = 'top'; g.fillText(yl, L + 5, T + 2);
+  g.textAlign = 'right'; g.textBaseline = 'bottom'; g.fillText(xl, L + pw - 4, T + ph - 3);
+  return { X, Y, L, T, pw, ph };
+}
+function curve(g, fn, a, b, X, Y, col, lw = 2, dash = [], n = 300) { g.strokeStyle = col; g.lineWidth = lw; g.setLineDash(dash); g.beginPath(); for (let i = 0; i <= n; i++) { const x = a + (b - a) * i / n, y = fn(x); i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y)); } g.stroke(); g.setLineDash([]); }
+
+
+const P = { t: 0, th1: 321, A1: 2.1, nat1: 2, Tm1: 300, wd1: 600, kc2: 0, Tq2: 500, th3: 400, T3: 300, th4: 923, rE: 0.75, T4: 300, mat5: 1, pr5: 0.3, T5: 800, aa6: 8, ac6: 8, dT6: 500, E7: 3, an7: 1, T8s: 0, df8: 0.4, a9a: 8.8, a9b: 4.7, k9a: 240, k9b: 220, v9: 0.3, dT9: -1000, da10: 2, dT10: 500, j10: 0.1, w10: 0, E10: 70, cycle: 0 };
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const f1 = v => (+v).toFixed(1), f2 = v => (+v).toFixed(2), f3 = v => (+v).toFixed(3);
+const g0 = document.createElement('canvas').getContext('2d');
+function alpha(col, a) { g0.fillStyle = col; const c = g0.fillStyle; if (c[0] === '#') { const n = parseInt(c.slice(1), 16); return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`; } return c.replace(/rgba?\(([^)]*)\)/, (m, s) => `rgba(${s.split(',').slice(0, 3).join(',')},${a})`); }
+function dot(g, x, y, r, col) { g.fillStyle = col; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); }
+function ln(g, x1, y1, x2, y2, col, lw = 1.5, dash = []) { g.strokeStyle = col; g.lineWidth = lw; g.setLineDash(dash); g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); g.setLineDash([]); }
+function poly(g, pts, col, lw = 1.5, close = false, fill = null, dash = []) { if (!pts.length) return; g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); if (close) g.closePath(); if (fill) { g.fillStyle = fill; g.fill(); } if (col) { g.strokeStyle = col; g.lineWidth = lw; g.setLineDash(dash); g.stroke(); g.setLineDash([]); } }
+function spring(g, x1, y1, x2, y2, n, amp, col, lw = 2) { const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L, nx = -uy, ny = ux; g.strokeStyle = col; g.lineWidth = lw; g.beginPath(); g.moveTo(x1, y1); for (let i = 1; i < n * 2; i++) { const t = i / (n * 2), s = (i % 2 ? 1 : -1) * amp; g.lineTo(x1 + dx * t + nx * s, y1 + dy * t + ny * s); } g.lineTo(x2, y2); g.stroke(); }
+function bars(g, x0, y0, W, H, items, unit, title, mx0) { const n = items.length, mx = (mx0 || Math.max(1e-9, ...items.map(it => Math.abs(it[1])))) * 1.2, bw = W / n * 0.5, zy = y0 + H / 2;
+  if (title) txt(g, title, x0 + W / 2, y0 - 6, C.muted, 12, 'center', 'bottom', 600); ln(g, x0, zy, x0 + W, zy, C.line, 1);
+  items.forEach(([lb, v, col], i) => { const cx = x0 + W / n * (i + 0.5), h = v / mx * H / 2; g.fillStyle = col; g.fillRect(cx - bw / 2, zy - Math.max(0, h), bw, Math.abs(h)); txt(g, lb, cx, y0 + H + 6, C.ink, 11.5, 'center', 'top', 600); txt(g, v.toFixed(Math.abs(v) < 10 ? 2 : 1) + (unit || ''), cx, h >= 0 ? zy - h - 3 : zy - h + 3, col, 11.5, 'center', h >= 0 ? 'bottom' : 'top', 700); }); }
+/* ---- 物理函数 ---- */
+function dInt(x) { const f = t => { if (t < 1e-6) return t * t; const e = Math.expm1(t); return Math.pow(t, 4) * (e + 1) / (e * e); }; x = Math.min(x, 80); const n = 60, h = x / n; let s = f(0) + f(x); for (let i = 1; i < n; i++) s += f(i * h) * (i % 2 ? 4 : 2); return s * h / 3; }
+const cvD = (Tk, th) => Tk <= 0 ? 0 : 9 * R * Math.pow(Tk / th, 3) * dInt(th / Tk);
+const cvE = (Tk, th) => { if (Tk <= 0) return 0; const x = th / Tk; if (x > 300) return 0; const e = Math.expm1(x); return 3 * R * x * x * (e + 1) / (e * e); };
+const STEPS = [];
+
+/* ===================== ① 热容的定义 ===================== */
+function cpOf(cv, Tk, A) { const a = A * 1e-6 * Tk; if (a < 1e-12) return cv; const disc = 1 - 4 * a * cv; if (disc < 0) return cv / (1 - 0.5); return (1 - Math.sqrt(disc)) / (2 * a); }
+STEPS.push({ tab: ['① 热容:Cv、Cp 与平均热容', '定义 · Cp − Cv · 平均热容'], aT: '摩尔热容随温度的变化(德拜模型,双原子化合物如 NaCl)', aS: '蓝 = Cv,红 = Cp;差别 Cp − Cv 在低温可忽略,较高温度才明显;虚线 = 6R(两个原子的经典极限)', bT: '平均热容的精度:以 Al₂O₃(θ_D = 923 K)为例', bS: '蓝 = 真实 C(T);红线 = T₁→T₂ 的平均热容;范围越大偏差越大',
+  enter() { P.th1 = 321; P.A1 = 2.1; P.nat1 = 2; P.Tm1 = 300; P.wd1 = 600; syncCtl(); },
+  ctl: [['th1', '德拜温度 θ_D / K', 100, 1500, 10, v => v], ['nat1', '每“分子”原子数', 1, 5, 1, v => v], ['A1', '差值系数 A / (10⁻⁶ mol/J)', 0.5, 6, 0.1, f1], ['Tm1', '平均热容起点 T₁ / K', 100, 1500, 10, v => v], ['wd1', '平均热容温度范围 / K', 50, 1500, 10, v => v]],
+  lesson() { const Tk = 300, cv = P.nat1 * cvD(Tk, P.th1), cp = cpOf(cv, Tk, P.A1);
+    const T1 = +P.Tm1, T2 = T1 + +P.wd1; let s = 0; const n = 60; for (let i = 0; i < n; i++) { const t = T1 + (i + 0.5) * (T2 - T1) / n; s += 5 * cvD(t, 923); } const cb = s / n, cmid = 5 * cvD((T1 + T2) / 2, 923);
+    return `<h3>① ${T('热容')}的定义(4.1)</h3>
+<p>热容描述材料中分子热运动的能量随温度变化:使物体温度升高 1 K 所需外界提供的能量。温度 T 时 C = dQ/dT(4.3)。工程上常用${T('平均热容')}:物体从 T₁ 升温到 T₂ 吸收热量的平均值,C̄ = Q/(T₂ − T₁)(4.4)。(T₂ − T₁) 范围愈大,平均热容的精度愈差,所以引用数据一定要看清适用的温度范围(右图可拖动验证)。</p>
+<div class="eq">当前:T₁ = ${T1.toFixed(0)} K,T₂ = ${T2.toFixed(0)} K,平均热容 C̄ = ${cb.toFixed(1)} J/(mol·K),区间中点真实 C = ${cmid.toFixed(1)}(相对偏差 ${(Math.abs(cb - cmid) / cmid * 100).toFixed(1)}%)</div>
+<p>一克物质的热容叫${T('比热容')}(J/(g·K));一摩尔叫摩尔热容(J/(mol·K))。热容还与热过程有关:恒压下测得的${T('定压热容')} Cp = (∂H/∂T)_p,保持体积不变时的${T('恒容热容')} Cv = (∂E/∂T)_V。Cp 测量简单,Cv 在理论上更重要(可由系统能量变化直接算出)。热力学第二定律给出两者的关系:</p>
+<div class="eq">Cp − Cv = α_v² V₀ T / β  (4.6)   α_v = (1/V)(dV/dT) 体膨胀系数,β 压缩系数,V₀ 摩尔体积</div>
+<p>恒压加热时物体除了升温还要对外界做功(体积膨胀),所以一般 Cp > Cv。对凝聚态,低温下两者差别可忽略,只有较高温度才显著(图 4.2 的 NaCl)。左图用经验的 Nernst–Lindemann 近似 Cp − Cv ≈ A·Cp²·T(A 取约 2 × 10⁻⁶ mol/J)来示意,书中只给出式 (4.6)。</p>
+<div class="eq">300 K:Cv = ${cv.toFixed(1)},Cp = ${cp.toFixed(1)} J/(mol·K),差 ${(cp - cv).toFixed(2)}(占 ${((cp - cv) / cv * 100).toFixed(1)}%)</div>`; },
+  drawA(o) { const g = o.g, W = o.w, H = o.h, n = +P.nat1, ax = axes(g, W, H, { x0: 0, x1: 1000, y0: 0, y1: n * 28, xl: 'T / K', yl: 'C / (J/(mol·K))' });
+    curve(g, t => n * cvD(t, P.th1), 1, 1000, ax.X, ax.Y, C.accent, 2.6, [], 120); curve(g, t => cpOf(n * cvD(t, P.th1), t, P.A1), 1, 1000, ax.X, ax.Y, C.gap, 2.6, [], 120);
+    ln(g, ax.X(0), ax.Y(n * 3 * R), ax.X(1000), ax.Y(n * 3 * R), C.muted, 1.2, [5, 3]); txt(g, `${n}×3R = ${(n * 3 * R).toFixed(1)}`, ax.X(995), ax.Y(n * 3 * R) - 8, C.muted, 12, 'right'); txt(g, 'Cp', ax.X(850), ax.Y(cpOf(n * cvD(850, P.th1), 850, P.A1)) - 14, C.gap, 13, 'center', 'middle', 700); txt(g, 'Cv', ax.X(850), ax.Y(n * cvD(850, P.th1)) + 14, C.accent, 13, 'center', 'middle', 700); },
+  drawB(o) { const g = o.g, W = o.w, H = o.h, T1 = +P.Tm1, T2 = Math.min(2000, T1 + +P.wd1), ax = axes(g, W, H, { x0: 0, x1: 2000, y0: 0, y1: 140, xl: 'T / K', yl: 'C / (J/(mol·K))' });
+    curve(g, t => 5 * cvD(t, 923), 1, 2000, ax.X, ax.Y, C.accent, 2.6, [], 120); let s = 0; const n = 60; for (let i = 0; i < n; i++) s += 5 * cvD(T1 + (i + 0.5) * (T2 - T1) / n, 923); const cb = s / n;
+    g.fillStyle = alpha(C.c2, 0.12); g.fillRect(ax.X(T1), ax.Y(140), ax.X(T2) - ax.X(T1), ax.Y(0) - ax.Y(140)); ln(g, ax.X(T1), ax.Y(cb), ax.X(T2), ax.Y(cb), C.gap, 3); txt(g, `C̄ = ${cb.toFixed(1)}`, (ax.X(T1) + ax.X(T2)) / 2, ax.Y(cb) - 10, C.gap, 12.5, 'center', 'middle', 700); }
+});
+
+/* ===================== ② 经典理论:杜隆-珀替、柯普 ===================== */
+const KOP = { H: 9.6, B: 11.3, C: 7.5, O: 16.7, F: 20.9, Si: 15.9, P: 22.5, S: 22.5 }, KOTH = 25.9;
+const CMPD = [['SiO₂', { Si: 1, O: 2 }], ['Al₂O₃', { Al: 2, O: 3 }], ['MgO', { Mg: 1, O: 1 }], ['CaSiO₃', { Ca: 1, Si: 1, O: 3 }], ['莫来石 3Al₂O₃·2SiO₂', { Al: 6, Si: 2, O: 13 }]];
+STEPS.push({ tab: ['② 经典理论:杜隆–珀替与柯普', '能量均分 → 3R'], aT: '一个原子 = 3 个方向的谐振子:每个自由度动能 + 位能 = kT', aS: '三个弹簧振子振动;柱 = 每个自由度的平均动能(蓝)和位能(绿),各 kT/2', bT: '柯普定律:化合物热容 = 各原子热容之和', bS: '柱 = Σ 原子热容(按书中表 4.1 的轻元素值)和 3R·n(杜隆–珀替)',
+  enter() { P.kc2 = 0; syncCtl(); },
+  tick(dt) { P.t += dt; },
+  ctl: [['kc2', '化合物', 0, 4, 1, v => CMPD[v][0]], ['Tq2', '温度 T / K', 50, 1500, 10, v => v]],
+  lesson() { const [nm, cm] = CMPD[P.kc2], n = Object.values(cm).reduce((a, b) => a + b, 0), kop = Object.entries(cm).reduce((s, [e, k]) => s + k * (KOP[e] || KOTH), 0);
+    return `<h3>② 经验定律与经典理论(4.1.1)</h3>
+<p>19 世纪人们发现晶体热容的两条经验定律:</p>
+<div class="chain"><div>${T('杜隆-珀替定律')}:恒压下元素的原子热容约为 25 J/(mol·K)。大部分元素接近这个数,高温时符合更好;一些轻元素偏低(表 4.1:H 9.6、B 11.3、C 7.5、O 16.7、F 20.9、Si 15.9、P 22.5、S 22.5)。</div><div>${T('柯普定律')}:化合物分子热容 = 各元素原子热容之和。</div></div>
+<p>经典理论解释:固体中每个原子在一个自由度上的振动是谐振子。${T('能量均分')}:每个振动自由度平均动能和平均位能都是 kT/2;一个原子 3 个自由度,总能量 3kT;1 mol 有 N 个原子:</p>
+<div class="eq">E = 3NkT = 3RT  (4.7)   N = 6.023 × 10²³,k = 1.381 × 10⁻²³ J/K,R = 8.314 J/(K·mol)
+Cv = dE/dT = 3Nk = 3R ≈ 25 J/(K·mol)  (4.8)</div>
+<p>式 (4.8) 表明热容与温度无关、与原子种类无关,是个常数——这就是杜隆–珀替定律。双原子化合物一摩尔含 2N 个原子,Cv = 2 × 25;三原子 3 × 25……与柯普定律一致。</p>
+<div class="eq">当前 ${nm}(${n} 个原子):杜隆–珀替 Cv = ${n} × 3R = ${(n * 3 * R).toFixed(1)} J/(mol·K);
+柯普(用表 4.1 轻元素值,其余按 ${KOTH}):Σ n_i C_i = ${kop.toFixed(1)} J/(mol·K)</div>
+<p><b>经典理论的欠缺</b>:高温与实验很吻合,但低温时热容的实验值不是常数,而是随温度降低而减小,T → 0 时 Cv ∝ T³ 并迅速趋于零。经典理论解释不了这一点——需要量子理论(下一步)。</p>`; },
+  drawA(o) { const g = o.g, W = o.w, H = o.h, t = P.t, cy = H * 0.5, cx = W * 0.3, kT = 1, bw = 36;
+    [['x', 0], ['y', 1], ['z', 2]].forEach(([nm, i], k) => { const y = H * (0.2 + 0.3 * k), ph = t * (2.2 + 0.4 * k), xa = cx + 34 * Math.sin(ph); g.fillStyle = alpha(C.c2, 0.05); g.fillRect(cx - 100, y - 16, 200, 32); ln(g, cx - 110, y, cx + 110, y, C.line, 1, [3, 4]); spring(g, cx - 110, y, xa - 14, y, 8, 5, C.muted, 1.8); dot(g, xa, y, 13, C.c2); txt(g, '自由度 ' + nm, cx - 108, y - 22, C.muted, 11.5, 'left'); });
+    const bx = W * 0.62; txt(g, '每个自由度的平均能量', bx + 80, H * 0.1, C.ink, 13, 'center', 'middle', 700);
+    [['动能', C.accent], ['位能', C.c3]].forEach(([nm, col], i) => { const x = bx + 20 + i * 90, h = 60; g.fillStyle = col; g.fillRect(x, H * 0.78 - h, bw, h); txt(g, nm, x + bw / 2, H * 0.78 + 8, C.ink, 12, 'center', 'top', 600); txt(g, 'kT/2', x + bw / 2, H * 0.78 - h - 4, col, 12.5, 'center', 'bottom', 700); });
+    txt(g, '3 个自由度 × (kT/2 + kT/2) = 3kT', bx + 80, H * 0.93, C.gap, 13, 'center', 'middle', 700); },
+  drawB(o) { const g = o.g, W = o.w, H = o.h, [nm, cm] = CMPD[P.kc2], n = Object.values(cm).reduce((a, b) => a + b, 0), kop = Object.entries(cm).reduce((s, [e, k]) => s + k * (KOP[e] || KOTH), 0), cl = n * 3 * R;
+    bars(g, 50, 50, W - 100, H - 100, [['3R·n(杜隆–珀替)', cl, C.accent], ['Σ原子热容(柯普)', kop, C.c2]], ' J/(mol·K)', nm, Math.max(cl, kop) * 1.05); }
+});
+
+/* ===================== ③ 爱因斯坦量子模型 ===================== */
+STEPS.push({ tab: ['③ 量子理论:爱因斯坦模型', '能量量子化 → 低温热容下降'], aT: '温度为 T 时一个振子占据各能级的几率 ∝ exp(−nħω/kT)', aS: '柱 = 各能级 n = 0, 1, 2… 的占据几率;红线 = 平均能量 ⟨E⟩ 对应的位置;灰 = 经典值 kT', bT: '爱因斯坦热容 Cv/3R 随温度', bS: '蓝 = 爱因斯坦;灰虚线 = 经典 3R;低温下降得过快(指数律),与实验 T³ 不一致',
+  enter() { P.th3 = 400; P.T3 = 300; syncCtl(); },
+  ctl: [['th3', '爱因斯坦温度 θ_E / K', 50, 1500, 10, v => v], ['T3', '温度 T / K', 5, 2000, 5, v => v]],
+  lesson() { const x = P.th3 / P.T3, mE = 1 / Math.expm1(x), cv = cvE(P.T3, P.th3);
+    return `<h3>③ ${T('量子化')}与${T('爱因斯坦模型')}(4.1.2)</h3>
+<p>普朗克:即使温度相同,不同质点的热振动频率也不尽相同,能量时大时小,但总是<b>量子化</b>的:质点能量只能是 0、ħω、2ħω…,即 E_n = nħω(n = 0, 1, 2… 量子数)。按玻耳兹曼分配,温度 T 时振子处于第 n 能级的几率正比于 exp(−nħω/kT)(左图)。一个振子的平均能量:</p>
+<div class="eq">⟨E⟩ = Σ nħω e^(−nħω/kT)/Σ e^(−nħω/kT) = ħω/(e^(ħω/kT) − 1)  (4.10)</div>
+<p><b>高温</b>(kT ≫ ħω):展开分母 ⟨E⟩ ≈ kT(4.12),与经典理论一致,可以按经典算热容。取晶格热振动最大频率 ω_max ≈ 6 × 10¹³ rad/s,ħω_max ≈ 6.3 × 10⁻²¹ J,而室温 kT ≈ 4.1 × 10⁻²¹ J 与它同量级——此时 (4.12) 不成立,<b>室温下经典理论已经不适用</b>。1 mol 固体含 3N 个振子:</p>
+<div class="eq">⟨E⟩总 = 3N ħω/(e^(ħω/kT) − 1)  (4.13) → Cv = dE/dT = 3Nk (ħω/kT)² e^(ħω/kT)/(e^(ħω/kT) − 1)²  (4.14)</div>
+<p><b>爱因斯坦模型</b>:每个原子是独立的振子,都以相同角频率 ω 振动:</p>
+<div class="eq">Cv = 3Nk f_E(θ_E/T),f_E(x) = x²eˣ/(eˣ − 1)²,${T('爱因斯坦温度')} θ_E = ħω/k  (4.15–4.16)
+T ≫ θ_E:Cv → 3Nk = 3R(杜隆–珀替);T ≪ θ_E:Cv ≈ 3Nk (θ_E/T)² e^(−θ_E/T)(指数下降)</div>
+<p>低温时 e^x ≫ 1,Cv 按指数律下降,而实验得到 Cv ∝ T³——爱因斯坦模型在低温下降得<b>太快</b>。原因:实际固体中原子的振动不是彼此独立的,而是相互耦合的,频率也不单一;忽略频率差别正是低温不准的原因,这引出德拜模型。</p>
+<div class="eq">当前 θ_E = ${P.th3} K,T = ${P.T3} K:x = θ_E/T = ${f2(x)};⟨E⟩ = ${f2(mE)} ħω(经典 kT = ${f2(1 / x)} ħω);Cv = ${cv.toFixed(2)} J/(mol·K)(= ${(cv / (3 * R)).toFixed(3)} × 3R)</div>`; },
+  drawA(o) { const g = o.g, W = o.w, H = o.h, x = P.th3 / P.T3, N = 14, w = Math.exp(-x), pr = [], Z = 1 / (1 - w); for (let n = 0; n < N; n++) pr.push(Math.pow(w, n) / Z);
+    const x0 = 60, bw = (W - 120) / N, ym = H - 50, ht = H - 100; pr.forEach((p, n) => { g.fillStyle = alpha(C.accent, 0.8); g.fillRect(x0 + n * bw + 3, ym - p * ht, bw - 6, p * ht); txt(g, String(n), x0 + n * bw + bw / 2, ym + 4, C.ink, 11.5, 'center', 'top'); });
+    ln(g, x0, ym, W - 40, ym, C.ink, 1.4); txt(g, '量子数 n', W / 2, H - 6, C.muted, 12, 'center', 'bottom'); const mE = 1 / Math.expm1(x); ln(g, x0 + mE * bw + bw / 2, 30, x0 + mE * bw + bw / 2, ym, C.gap, 2.2, [5, 3]); txt(g, `⟨E⟩ = ${f2(mE)} ħω`, x0 + mE * bw + bw / 2 + 8, 40, C.gap, 12.5, 'left', 'middle', 700);
+    const cl = 1 / x; if (cl < N) { ln(g, x0 + cl * bw + bw / 2, 56, x0 + cl * bw + bw / 2, ym, C.muted, 1.4, [3, 3]); txt(g, `经典 kT = ${f2(cl)} ħω`, x0 + cl * bw + bw / 2 + 8, 62, C.muted, 12, 'left'); } txt(g, `θ_E/T = ${f2(x)}`, W - 30, 30, C.ink, 14, 'right', 'middle', 700); },
+  drawB(o) { const g = o.g, W = o.w, H = o.h, th = P.th3, ax = axes(g, W, H, { x0: 0, x1: 2, y0: 0, y1: 1.1, xl: 'T / θ_E', yl: 'Cv / 3R' });
+    curve(g, u => cvE(u * th, th) / (3 * R), 0.01, 2, ax.X, ax.Y, C.accent, 2.8, [], 200); ln(g, ax.X(0), ax.Y(1), ax.X(2), ax.Y(1), C.muted, 1.2, [5, 3]); txt(g, '杜隆–珀替', ax.X(1.98), ax.Y(1) - 8, C.muted, 12, 'right');
+    const u = P.T3 / th; dot(g, ax.X(clamp(u, 0.01, 2)), ax.Y(cvE(P.T3, th) / (3 * R)), 6, C.gap); txt(g, '低温:e^(−θ/T) 太快 →', ax.X(0.05), ax.Y(0.5), C.accent, 12, 'left'); }
+});
+
+/* ===================== ④ 德拜模型 ===================== */
+STEPS.push({ tab: ['④ 德拜模型与 T³ 定律', '连续谱 · θ_D · 声频支'], aT: '爱因斯坦(红)与德拜(蓝)热容对比', aS: '横轴 T / θ_D;德拜曲线更平缓,低温按 T³ 趋于零;θ_D 以下 Cv 迅速下降', bT: '低温段 lg Cv – lg T', bS: '德拜低温斜率 3(T³ 定律,蓝)与爱因斯坦的急剧下降(红);灰线 = 斜率 3 的 T³ 渐近线',
+  enter() { P.th4 = 923; P.rE = 0.75; P.T4 = 300; syncCtl(); },
+  ctl: [['th4', '德拜温度 θ_D / K', 100, 2000, 10, v => v], ['rE', 'θ_E / θ_D(爱因斯坦取值)', 0.4, 1, 0.01, f2], ['T4', '温度 T / K', 5, 2000, 5, v => v]],
+  btn: [['Al₂O₃ 923 K', () => { P.th4 = 923; syncCtl(); refreshLesson(); }], ['BeO 1173 K', () => { P.th4 = 1173; syncCtl(); refreshLesson(); }], ['石墨 1973 K', () => { P.th4 = 1973; syncCtl(); refreshLesson(); }]],
+  lesson() { const th = +P.th4, cvd = cvD(P.T4, th), cve = cvE(P.T4, th * P.rE), lowT = 12 * Math.pow(PI, 4) / 5 * R * Math.pow(P.T4 / th, 3);
+    return `<h3>④ ${T('德拜模型')}与德拜 T³ 定律</h3>
+<p>德拜认为:晶格对热容的主要贡献是特性波的振动——即波长较长的${T('声频支')}在低温下占主导;声频波波长远大于晶格常数,可以把晶体近似为连续介质,声频支的振动近似连续,具有从 0 到 ω_max 的谱带。ω_max 由分子密度和声速决定,高于 ω_max 属于${T('光频支')}范围,对热容贡献很小,略去。在此假设上:</p>
+<div class="eq">Cv = 3Nk · f_D(θ_D/T) = 9R (T/θ_D)³ ∫₀^(θ_D/T) x⁴eˣ/(eˣ − 1)² dx  (4.19)
+${T('德拜温度')} θ_D = ħω_max/k ≈ 0.76 × 10⁻¹¹ ω_max(K)</div>
+<p><b>高温</b> T ≫ θ_D:积分化简得 Cv ≈ 3Nk,即杜隆–珀替定律。<b>低温</b> T ≪ θ_D:积分上限可取 ∞(= 4π⁴/15),得</p>
+<div class="eq">Cv = (12π⁴/5) R (T/θ_D)³ ≈ 234 R (T/θ_D)³  (4.20)  — ${T('德拜T³定律')}:T → 0 时 Cv ∝ T³ 并迅速趋于零</div>
+<p>对原子晶体和一部分简单离子晶体(Al、Ag、C、KCl、Al₂O₃…)在宽温度范围内德拜预测与实验吻合很好。但结构复杂的化合物里复杂的高频振动耦合使德拜基本假设失效;多晶多相无机材料的复杂显微结构更限制了德拜模型的精度。</p>
+<div class="eq">当前 θ_D = ${th} K,T = ${P.T4} K:德拜 Cv = ${cvd.toFixed(2)} J/(mol·K)(${(cvd / (3 * R) * 100).toFixed(1)}% × 3R);爱因斯坦(θ_E = ${(th * P.rE).toFixed(0)} K)Cv = ${cve.toFixed(2)}
+低温近似 234R(T/θ_D)³ = ${lowT.toFixed(2)}(仅在 T ≲ θ_D/10 = ${(th / 10).toFixed(0)} K 以下可信)</div>`; },
+  drawA(o) { const g = o.g, W = o.w, H = o.h, th = +P.th4, ax = axes(g, W, H, { x0: 0, x1: 2, y0: 0, y1: 1.1, xl: 'T / θ_D', yl: 'Cv / 3R' });
+    curve(g, u => cvD(u * th, th) / (3 * R), 0.01, 2, ax.X, ax.Y, C.accent, 2.8, [], 120); curve(g, u => cvE(u * th, th * P.rE) / (3 * R), 0.01, 2, ax.X, ax.Y, C.gap, 2.4, [], 200); ln(g, ax.X(0), ax.Y(1), ax.X(2), ax.Y(1), C.muted, 1.2, [5, 3]);
+    txt(g, '德拜', ax.X(1.6), ax.Y(cvD(1.6 * th, th) / (3 * R)) + 16, C.accent, 13, 'center', 'middle', 700); txt(g, '爱因斯坦', ax.X(1.1), ax.Y(cvE(1.1 * th, th * P.rE) / (3 * R)) - 12, C.gap, 13, 'center', 'middle', 700); const u = P.T4 / th; dot(g, ax.X(clamp(u, 0.01, 2)), ax.Y(cvD(P.T4, th) / (3 * R)), 6, C.accent); },
+  drawB(o) { const g = o.g, W = o.w, H = o.h, th = +P.th4, ax = axes(g, W, H, { x0: -2, x1: 0, y0: -6, y1: 0.2, xl: 'lg (T/θ_D)', yl: 'lg (Cv/3R)' });
+    curve(g, x => Math.log10(Math.max(1e-12, cvD(Math.pow(10, x) * th, th) / (3 * R))), -2, 0, ax.X, ax.Y, C.accent, 2.8, [], 100); curve(g, x => Math.log10(Math.max(1e-12, cvE(Math.pow(10, x) * th, th * P.rE) / (3 * R))), -2, -0.05, ax.X, ax.Y, C.gap, 2.4, [], 140);
+    curve(g, x => Math.log10(12 * Math.pow(PI, 4) / 5 / 3) + 3 * x, -2, -0.5, ax.X, ax.Y, C.muted, 1.4, [5, 3], 10); txt(g, 'T³', ax.X(-1.5), ax.Y(Math.log10(12 * Math.pow(PI, 4) / 15) - 4.5) - 10, C.muted, 12.5); }
+});
+
+/* ===================== ⑤ 无机材料的热容 ===================== */
+const MAT5 = [['MgO', 10.18, 1.74, -1.48, 2, 298, 2100, C => C.c3], ['Al₂O₃(刚玉)', 27.43, 3.06, -8.47, 5, 298, 1800, C => C.accent], ['莫来石 3Al₂O₃·2SiO₂', 87.55, 14.96, -26.68, 21, 298, 1100, C => C.c2], ['α-石英 SiO₂', 11.22, 8.2, -2.7, 3, 298, 848, C => C.gap]];
+const cp5 = (m, Tk) => 4.18 * (m[1] + m[2] * 1e-3 * Tk + m[3] * 1e5 / (Tk * Tk));
+STEPS.push({ tab: ['⑤ 无机材料的热容', '经验公式 · 相变 · 气孔'], aT: 'Cp 随温度:经验方程 Cp = a + bT + cT⁻²(4.23)', aS: '实线 = 用表 4.2 的 a、b、c 在适用温度范围内的结果;虚线 = 3R·n(杜隆–珀替上限);大多数无机材料约 1273 K 达到此数', bT: '气孔率对热容的影响', bS: '摩尔热容对结构不敏感,但“单位体积热容”∝ 密度 ∝ (1 − 气孔率)',
+  enter() { P.mat5 = 1; P.pr5 = 0.3; P.T5 = 800; syncCtl(); },
+  ctl: [['mat5', '材料', 0, 3, 1, v => MAT5[v][0]], ['T5', '温度 T / K', 300, 2100, 10, v => v], ['pr5', '气孔率', 0, 0.9, 0.01, v => (v * 100).toFixed(0) + '%']],
+  lesson() { const m = MAT5[P.mat5], Tk = clamp(P.T5, m[5], m[6]), c = cp5(m, Tk), cl = m[4] * 3 * R;
+    return `<h3>⑤ 无机材料的热容(4.1.3)</h3>
+<p>根据德拜理论,T 高于 θ_D 时热容趋于常数 25 J/(K·mol),低于 θ_D 时 ∝ T³。θ_D 取决于键强度、弹性模量和熔点:石墨 1973 K、BeO 1173 K、Al₂O₃ 923 K;大多数无机材料 θ_D 约为熔点(K)的 0.2–0.5 倍。绝大多数氧化物、碳化物的热容–温度曲线形状相似、数值也接近:从低温较低值逐渐增加,到约 <b>1273 K</b> 近似于 25 J/(K·mol)(每摩尔原子),此后基本不再变化。</p>
+<p>由柯普定律推知:相同化学组成、结构不同的材料,热容差别应该不大。典型例子(图 4.4):CaO 与 SiO₂ 按 1:1 混合的热容曲线与化合物 CaSiO₃ 基本重合。曲线上一个<b>突变点</b>是 α-石英 → β-石英的转变温度(573 ℃);一般说来,<b>相变温度附近热量不连续变化,热容也会突变</b>,多晶转化、铁电转变、有序–无序转变都会出现。</p>
+<div class="chain"><div><b>气孔</b>:摩尔热容对结构不敏感,但单位体积热容与气孔率有关——多孔材料质量轻,热容小,所以提高轻质隔热砖的温度所需热量远低于致密耐火砖。周期加热窑炉用多孔硅藻土砖、泡沫刚玉等,可减少热量损耗、加快升降温;实验室小电炉用钼片、碳毡隔热同理。</div>
+<div><b>计算</b>:较高温度下 C = Σ n_i C_i(4.21),对大多数氧化物和硅酸盐在 573 K 以上结果较好;多相复合材料 C = Σ g_i C_i(4.22),g_i 是第 i 相的重量百分数、C_i 是比热容。精确值仍需实验测定,常用经验公式 Cp = a + bT + cT⁻²(4.23)。</div></div>
+<div class="eq">当前 ${m[0]},T = ${Tk.toFixed(0)} K:Cp = ${(m[1]).toFixed(2)} + ${(m[2]).toFixed(2)}×10⁻³T − ${(-m[3]).toFixed(2)}×10⁵/T²(cal/(mol·K))× 4.18 = <b>${c.toFixed(1)} J/(mol·K)</b>(杜隆–珀替 ${cl.toFixed(1)});密度相对 ${((1 - P.pr5) * 100).toFixed(0)}% → 体积热容相对 ${((1 - P.pr5) * 100).toFixed(0)}%</div>
+<p>说明:表 4.2 的 a、b、c 在原书扫描件中符号和数字识别不全,这里的取值是按文献(Kelley 形式)核对过的值,Al₂O₃、MgO、α-石英、莫来石的数量级与书中可对上;c 为负值。α-石英的相变尖峰在 846 K 附近,图中只用竖线标出位置。</p>`; },
+  drawA(o) { const g = o.g, W = o.w, H = o.h, ax = axes(g, W, H, { x0: 300, x1: 2100, y0: 0, y1: 140, xl: 'T / K', yl: 'Cp / (J/(mol·K))' });
+    MAT5.forEach((m, i) => { const col = m[7](C); curve(g, t => cp5(m, t), m[5], m[6], ax.X, ax.Y, col, i === P.mat5 ? 3.2 : 1.6, [], 80); ln(g, ax.X(300), ax.Y(m[4] * 3 * R), ax.X(2100), ax.Y(m[4] * 3 * R), alpha(col, 0.5), 1, [5, 3]); txt(g, m[0], ax.X(m[6]) - 4, ax.Y(cp5(m, m[6])) - 8, col, 11.5, 'right', 'middle', i === P.mat5 ? 700 : 500); });
+    ln(g, ax.X(846), ax.Y(0), ax.X(846), ax.Y(70), C.gap, 1.3, [3, 3]); txt(g, 'α→β 石英相变(热容突变)', ax.X(846) + 6, ax.Y(66), C.gap, 11.5, 'left'); const m = MAT5[P.mat5], Tk = clamp(P.T5, m[5], m[6]); dot(g, ax.X(Tk), ax.Y(cp5(m, Tk)), 6, C.ink); },
+  drawB(o) { const g = o.g, W = o.w, H = o.h, ax = axes(g, W, H, { x0: 0, x1: 0.9, y0: 0, y1: 1.1, xl: '气孔率', yl: '相对体积热容 / 相对质量' }); curve(g, p => 1 - p, 0, 0.9, ax.X, ax.Y, C.accent, 2.8); ln(g, ax.X(0), ax.Y(1), ax.X(0.9), ax.Y(1), C.muted, 1.2, [5, 3]); txt(g, '摩尔(质量)热容:基本不变', ax.X(0.89), ax.Y(1) - 8, C.muted, 12, 'right'); txt(g, '体积热容 ∝ (1 − p)', ax.X(0.5), ax.Y(0.5) - 8, C.accent, 12.5, 'center', 'middle', 700); dot(g, ax.X(P.pr5), ax.Y(1 - P.pr5), 6, C.gap); txt(g, `升温所需热量 = ${((1 - P.pr5) * 100).toFixed(0)}%`, ax.X(P.pr5) + 8, ax.Y(1 - P.pr5) - 14, C.gap, 12.5, 'left', 'middle', 700); }
+});
+
+/* ===================== ⑥ 热膨胀系数 ===================== */
+STEPS.push({ tab: ['⑥ 热膨胀系数', 'α_l · α_v ≈ 3α_l · 各向异性'], aT: '晶胞的各向异性膨胀(夸张显示)', aS: '蓝实 = 初始;红框 = 升温 ΔT 后(膨胀量放大 40 倍);a、c 两个方向 α 不同时晶胞形状改变', bT: '几种材料的线膨胀系数 α_l', bS: '单位 10⁻⁶/K;数值来自书中叙述(Al₂O₃ 8、Nb 7.8、Si₃N₄ 2.7、石英 12 / 石英玻璃 0.5、石墨 ⊥ 1 ∥ 27)',
+  enter() { P.aa6 = 8; P.ac6 = 8; P.dT6 = 500; syncCtl(); },
+  ctl: [['aa6', 'α_a / (10⁻⁶/K)', -3, 30, 0.1, f1], ['ac6', 'α_c / (10⁻⁶/K)', -3, 30, 0.1, f1], ['dT6', '温度变化 ΔT / K', 100, 2000, 10, v => v]],
+  btn: [['各向同性 Al₂O₃(8, 8)', () => { P.aa6 = 8; P.ac6 = 8; syncCtl(); refreshLesson(); }], ['石墨(⊥ 1,∥ 27)', () => { P.aa6 = 1; P.ac6 = 27; syncCtl(); refreshLesson(); }]],
+  lesson() { const a = P.aa6 * 1e-6, c = P.ac6 * 1e-6, dT = +P.dT6, av = 2 * a + c, ex = Math.pow(1 + a * dT, 2) * (1 + c * dT) - 1, L0 = 100;
+    return `<h3>⑥ ${T('热膨胀')}与膨胀系数(4.2.1)</h3>
+<p>物体的体积或长度随温度升高而增大的现象叫热膨胀。设初始长度 l₀、温度升高 ΔT 后长度增加 Δl,${T('线膨胀系数')}:</p>
+<div class="eq">α_l = Δl/(l₀ ΔT)  (4.24)   —温度升高 1 K 的相对伸长;无机材料的数量级约 10⁻⁵–10⁻⁶/K,通常随温度升高而增大</div>
+<p>${T('体膨胀系数')} α_v = ΔV/(V₀ΔT)(4.25)。对初始边长 l₀ 的立方体:V_T = l₀³(1 + α_lΔT)³ = V₀(1 + α_lΔT)³,α_l 很小,忽略二次以上项:V_T ≈ V₀(1 + 3α_lΔT)(4.26);另一方面 V_T = V₀(1 + α_vΔT)(4.27),比较得 <b>α_v ≈ 3α_l</b>(4.28),假定材料各向同性。各向异性晶体 V_T = abc(1 + α_aΔT)(1 + α_bΔT)(1 + α_cΔT),忽略二次以上项 α_v ≈ α_a + α_b + α_c(4.29)。</p>
+<p>α 实际上随温度变化(图 4.5),所以上述 α 指指定温度范围的<b>平均值</b>,与平均热容一样要注意适用范围;精确表达式 α_T = (1/l₀)(dl/dT)(4.30)。隔热用耐火材料的 α_l 通常指 20–1000 ℃ 平均值。</p>
+<div class="chain"><div><b>重要性</b>:玻璃灯泡封接要求玻璃与金属在低温和高温下 α 都相近;高温钠灯的透明 Al₂O₃ 灯管 α = 8 × 10⁻⁶/K,封接金属 Nb 为 7.8 × 10⁻⁶/K,二者相近,满足要求。</div>
+<div><b>各向异性</b>:石墨 ⊥c 轴 1.0 × 10⁻⁶/K,∥c 轴 27 × 10⁻⁶/K,常温下极易因热应力而强度不高,高温时内应力消除强度反而升高。</div><div>热稳定性:α 小则好。Si₃N₄ 的 α = 2.7 × 10⁻⁶/K 在陶瓷中偏低,所以热稳定性较好(下一章)。</div></div>
+<div class="eq">当前 α_a = ${f1(P.aa6)},α_c = ${f1(P.ac6)} × 10⁻⁶/K,ΔT = ${dT} K(设 a = b):
+α_v ≈ 2α_a + α_c = ${(av * 1e6).toFixed(1)} × 10⁻⁶/K;对 100 mm 长:Δa = ${(L0 * a * dT).toFixed(3)} mm,Δc = ${(L0 * c * dT).toFixed(3)} mm
+精确 ΔV/V = ${(ex * 100).toFixed(3)}%,线性近似 α_vΔT = ${(av * dT * 100).toFixed(3)}%(差 ${((av * dT - ex) * 100).toFixed(4)}% 绝对值,二次项)</div>`; },
+  drawA(o) { const g = o.g, W = o.w, H = o.h, a = P.aa6 * 1e-6, c = P.ac6 * 1e-6, dT = +P.dT6, s = 40, w0 = 180, h0 = 120, cx = W / 2, cy = H / 2, w1 = w0 * (1 + s * a * dT), h1 = h0 * (1 + s * c * dT);
+    g.fillStyle = alpha(C.accent, 0.35); g.fillRect(cx - w0 / 2, cy - h0 / 2, w0, h0); g.strokeStyle = C.accent; g.lineWidth = 2; g.strokeRect(cx - w0 / 2, cy - h0 / 2, w0, h0); g.strokeStyle = C.gap; g.lineWidth = 2.6; g.strokeRect(cx - w1 / 2, cy - h1 / 2, w1, h1);
+    for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) { dot(g, cx - w1 / 2 + w1 * i / 3, cy - h1 / 2 + h1 * j / 2, 4, C.gap); dot(g, cx - w0 / 2 + w0 * i / 3, cy - h0 / 2 + h0 * j / 2, 3, C.accent); }
+    txt(g, `a: ${(a * dT * 100).toFixed(3)}%`, cx, cy + h1 / 2 + 22, C.gap, 13, 'center', 'middle', 700); txt(g, `c: ${(c * dT * 100).toFixed(3)}%`, cx + w1 / 2 + 12, cy, C.gap, 13, 'left', 'middle', 700); txt(g, '蓝 = 初始,红 = 升温后(×40 夸张)', W / 2, 24, C.muted, 12, 'center'); },
+  drawB(o) { const g = o.g, W = o.w, H = o.h, it = [['Si₃N₄', 2.7, C.c3], ['石英玻璃', 0.5, C.c3], ['Al₂O₃', 8, C.accent], ['Nb(金属)', 7.8, C.muted], ['石英', 12, C.c2], ['石墨 ⊥', 1, C.gap], ['石墨 ∥', 27, C.gap]]; bars(g, 40, 50, W - 80, H - 100, it.map(x => [x[0], x[1], x[2]]), '', '线膨胀系数 / 10⁻⁶ K⁻¹', 28); }
+});
+
+/* ===================== ⑦ 热膨胀的机理 ===================== */
+const D7 = 12, mA = x => D7 * Math.pow(1 - Math.exp(-x), 2), fA = x => -2 * D7 * (1 - Math.exp(-x)) * Math.exp(-x);
+function turn7(E, harm) { if (harm) { const r = Math.sqrt(E / D7); return [-r, r]; } const q = Math.sqrt(Math.min(E / D7, 0.9999)); return [-Math.log(1 + q), -Math.log(1 - q)]; }
+function meanX(E, harm) { if (harm) return 0; const [a, b] = turn7(E, false), xc = (a + b) / 2, h = (b - a) / 2, N = 120; let sx = 0, sw = 0; for (let i = 0; i < N; i++) { const ph = -PI / 2 + (i + 0.5) * PI / N, x = xc + h * Math.sin(ph), g = Math.max(1e-9, (E - mA(x)) / ((x - a) * (b - x))), w = 1 / Math.sqrt(g); sx += w * x; sw += w; } return sx / sw; }
+STEPS.push({ tab: ['⑦ 热膨胀的机理', '势能曲线不对称'], aT: '两个原子:左边固定,右边在势阱里振动', aS: '蓝点 = 右原子;灰线 = 平衡位置 r₀;红线 = 振动的时间平均位置;非简谐时平均位置随温度右移', bT: '点阵能曲线 U(r) 与振动能级', bS: '横线 = 总能量(温度越高越高);红点 = 各能级的平均位置,连成平衡位置曲线 AB;简谐势则平均位置不动',
+  enter() { P.E7 = 3; P.an7 = 1; this.rs = true; syncCtl(); },
+  ctl: [['E7', '总能量 E ∝ 温度', 0.3, 9, 0.1, f1], ['an7', '势能形状', 0, 1, 1, v => v ? '非简谐(实际:斥力陡、引力缓)' : '简谐(对称抛物线)']],
+  tick(dt) { const harm = !P.an7; if (this.lastE !== P.E7 || this.lastH !== harm || this.rs) { const [a] = turn7(P.E7, harm); this.x = a; this.v = 0; this.tm = 0; this.sm = 0; this.lastE = P.E7; this.lastH = harm; this.rs = false; } const hh = 0.004, n = Math.round(dt * 1.0 / hh); for (let i = 0; i < n; i++) { const f = harm ? -2 * D7 * this.x : fA(this.x); this.v += f * hh / 2; this.x += this.v * hh; const f2_ = harm ? -2 * D7 * this.x : fA(this.x); this.v += f2_ * hh / 2; this.tm += hh; this.sm += this.x * hh; } },
+  lesson() { const harm = !P.an7, mx = meanX(P.E7, harm), [a, b] = turn7(P.E7, harm);
+    return `<h3>⑦ 热膨胀的物理本质(4.2.2)</h3>
+<p>热膨胀的物理本质:点阵结构中质点间<b>平均距离</b>随温度升高而增大。若质点热振动是简谐的,升高温度只增大振幅,不改变平衡位置,质点间平均距离不变,也就没有热膨胀——这显然不对。原因在于晶格热振动时相邻质点间的作用力实际是${T('非简谐振动')}:质点在平衡位置两侧受到的力不对称——r &lt; r₀ 时曲线斜率大,斥力随位移增大得快;r &gt; r₀ 时引力随位移增大得慢。因此质点振动的平均位置偏向 r &gt; r₀ 一侧,相邻质点平均距离增加,温度越高,振幅越大,偏移越多,宏观上表现为膨胀。</p>
+<p>用${T('点阵能曲线')}看(右图):横线 E₁、E₂… 代表温度 T₁、T₂… 下质点的总能量。温度 T₁ 时质点在 a 到 b 之间振动(此处动能为零、位能等于总能量),曲线的非对称使平均位置不在 r₀ 而在偏右的 r₁;温度更高时平均位置移到 r₂……平均位置沿 AB 曲线变化。</p>
+<div class="eq">晶格能展开:U(r₀ + δ) = U(r₀) + ½βδ² − (1/3)γδ³ + …  (4.31)(β = ∂²U/∂r² 微观弹性系数)
+只取前两项(抛物线):线性简谐,平衡位置 r₀,热容分析够用;但会得出“所有固体都无热膨胀”的结论 → 必须再取立方项
+玻耳兹曼统计:⟨δ⟩ = γkT/β²  (4.35),α = (1/r₀)d⟨δ⟩/dT = γk/(β²r₀)  (4.36)</div>
+<p>(4.36) 表明在三次曲线近似下 α 是常数;若再考虑更多高次项,就能得出 α 随温度变化的规律(图 4.5)。此外,晶体中各种${T('热缺陷')}的形成也使点阵局部畸变和膨胀:这是次要因素,但热缺陷浓度随温度呈指数增加,所以高温时对某些晶体变得重要。</p>
+<div class="eq">当前 ${harm ? '简谐' : '非简谐(Morse 型)'}势,E = ${f1(P.E7)}:振动范围 δ ∈ [${f2(a)}, ${f2(b)}];平均位置 ⟨δ⟩ = <b>${f3(mx)}</b>(${harm ? '= 0,无膨胀' : '> 0,向引力侧偏移'})</div>`; },
+  drawA(o) { const g = o.g, W = o.w, H = o.h, harm = !P.an7, sc = 60, x0 = W * 0.28, y = H / 2, xr = x0 + 160 + (this.x || 0) * sc, mean = (this.tm > 0.05 ? this.sm / this.tm : 0);
+    g.fillStyle = alpha(C.c2, 0.06); g.fillRect(20, y - 50, W - 40, 100); dot(g, x0, y, 18, C.muted); spring(g, x0 + 18, y, xr - 16, y, 10, 6, C.muted, 1.6); dot(g, xr, y, 16, C.accent);
+    ln(g, x0 + 160, y - 60, x0 + 160, y + 60, C.muted, 1.4, [5, 4]); txt(g, 'r₀', x0 + 160, y - 66, C.muted, 12, 'center', 'bottom'); ln(g, x0 + 160 + mean * sc, y - 50, x0 + 160 + mean * sc, y + 50, C.gap, 2.6); txt(g, '平均位置', x0 + 160 + mean * sc, y + 62, C.gap, 12.5, 'center', 'top', 700);
+    const [a, b] = turn7(P.E7, harm); ln(g, x0 + 160 + a * sc, y + 74, x0 + 160 + b * sc, y + 74, C.accent, 3); txt(g, `⟨δ⟩ = ${f3(mean)}(模拟)`, W - 30, 30, C.gap, 13.5, 'right', 'middle', 700); txt(g, harm ? '简谐:平均位置不动' : '非简谐:平均位置偏右', W - 30, 54, C.muted, 12.5, 'right'); },
+  drawB(o) { const g = o.g, W = o.w, H = o.h, harm = !P.an7, ax = axes(g, W, H, { x0: -1.6, x1: 3.2, y0: 0, y1: 13, xl: 'r − r₀(相对)', yl: 'U(r)' }), U = x => harm ? D7 * x * x : mA(x);
+    curve(g, U, -1.5, 3.2, ax.X, ax.Y, C.ink, 2.6, [], 200); const [a, b] = turn7(P.E7, harm); ln(g, ax.X(a), ax.Y(P.E7), ax.X(b), ax.Y(P.E7), C.accent, 2.4); dot(g, ax.X(a), ax.Y(P.E7), 4, C.accent); dot(g, ax.X(b), ax.Y(P.E7), 4, C.accent);
+    const pts = []; for (let E = 0.3; E <= 9; E += 0.3) pts.push([ax.X(meanX(E, harm)), ax.Y(E)]); pts.length && poly(g, pts, C.gap, 2.4); const mx = meanX(P.E7, harm); dot(g, ax.X(mx), ax.Y(P.E7), 6, C.gap); ln(g, ax.X(0), ax.Y(0), ax.X(0), ax.Y(13), C.muted, 1, [4, 3]); txt(g, 'AB:平衡位置曲线', ax.X(mx) + 8, ax.Y(P.E7) + 16, C.gap, 12, 'left', 'middle', 700); txt(g, '斥力侧陡', ax.X(-1.5), ax.Y(11), C.muted, 12, 'left'); txt(g, '引力侧缓', ax.X(3.1), ax.Y(11), C.muted, 12, 'right'); }
+});
+
+/* ===================== ⑧ 热膨胀与其他性能的关系 ===================== */
+STEPS.push({ tab: ['⑧ 与结合能、热容、结构的关系', '为什么 α 与 C 平行'], aT: '热膨胀系数 α(T) 与热容 Cv(T) 的平行变化(Al₂O₃ 示意)', aS: '蓝 = Cv(德拜,θ = 923 K,/3nR);红 = α;二者低温都趋于零;高温 Cv 趋于恒定而 α 因热缺陷等继续上升', bT: '结合力强弱:单质的熔点、结合能与 α(示意)', bS: '横轴 = 熔点(结合力量度);α 随熔点升高而下降(金刚石:熔点 3500 ℃,结合能 712 kJ/mol,α 最小)',
+  enter() { P.df8 = 0.4; syncCtl(); },
+  ctl: [['df8', '高温热缺陷贡献强度', 0, 1.2, 0.05, f2]],
+  lesson() { const rho1 = 5.56, rho2 = 6.1; return `<h3>⑧ 热膨胀与结合能、热容、结构的关系(4.2.3)</h3>
+<h3>1. 与结合能、熔点</h3>
+<p>质点热振动振幅与质点间结合力有关:相同温度下结合力强则振幅小,随温度升高振幅变化也相对小,所以结合力较强的材料热膨胀系数较小。熔点是结合力大小的量度:熔点越高,质点间结合力越大,α 越小。表 4.3(几种单质):金刚石 r₀ = 1.54 Å,结合能 712.3 kJ/mol,熔点 3500 ℃;Si 2.35 Å,364.5 kJ/mol,1415 ℃;另一种(Sn)5.30?Å、301.7 kJ/mol,232 ℃(扫描件上 r₀ 与 α 列识别不全,右图 α 取常见参考值 1.2、4.2、约 22,并非书上原数)。</p>
+<h3>2. 与温度、热容</h3>
+<p>平衡位置曲线 AA′B 上任一点的一阶导数 tanθ = dr/dT 与 α = (1/r₀)(dr/dT) 同义:低温 α 小、高温 α 大。热膨胀是晶格振动加剧引起体积膨胀,晶格振动加剧又意味着热运动能量增大,<b>升高单位温度时能量的变化量就是热容</b>。所以 α 与 C 显然密切相关,变化规律相似(图 4.9:Al₂O₃ 两条曲线近乎平行)。一般说来 0 K 时 α、C 都趋于零;高温时由于显著的热缺陷等因素,C 趋于恒定时 α 仍然连续增大(左图可调“热缺陷贡献”)。</p>
+<h3>3. 与结构</h3>
+<p>相同组成、结构不同的物质膨胀系数也不同。通常<b>结构紧密的晶体 α 较大,而类似无定形的玻璃往往 α 较小</b>:玻璃结构疏松、空隙多,原子振幅增大、间距增大引起的体积增大部分被结构内空隙容纳,宏观膨胀就小。典型例子:石英 α = 12 × 10⁻⁶/K,石英玻璃只有 0.5 × 10⁻⁶/K。</p>
+<p>温度变化时发生的晶型转化也引起体积变化,从而改变 α:ZrO₂ 室温为单斜(a = 5.194、b = 5.266、c = 5.308 Å),1000 ℃ 以上转为四方(a = 5.07、c = 5.16 Å),理论密度由 5.56 → 6.1 g/cm³,伴随体积收缩(书中写约 4%;按这两个密度直接算为 ${((1 - rho1 / rho2) * 100).toFixed(1)}%,和文献中常见的 4–5% 不一致,单斜相密度应取约 5.83 g/cm³,这里以文献值为准)。高温下晶格热振动有使晶体更加对称的趋势,四方晶系的 c/a 下降、趋近 1。因各向异性,有时整体 α 甚至为负值:陶瓷里 α 低的有堇青石、钡长石和硅酸铝锂等。</p>`; },
+  drawA(o) { const g = o.g, W = o.w, H = o.h, th = 923, ax = axes(g, W, H, { x0: 0, x1: 2000, y0: 0, y1: 1.6, xl: 'T / K', yl: '相对值(Cv/3nR 与 α/α₀)' });
+    const cv = t => cvD(t, th) / (3 * R), al = t => cv(t) * (1 + P.df8 * Math.exp(-3500 / Math.max(t, 1)) * 12); curve(g, cv, 1, 2000, ax.X, ax.Y, C.accent, 2.8, [], 150); curve(g, al, 1, 2000, ax.X, ax.Y, C.gap, 2.8, [], 150); ln(g, ax.X(0), ax.Y(1), ax.X(2000), ax.Y(1), C.muted, 1.2, [5, 3]);
+    txt(g, 'Cv', ax.X(1900), ax.Y(cv(1900)) + 14, C.accent, 13, 'right', 'middle', 700); txt(g, 'α', ax.X(1900), ax.Y(al(1900)) - 12, C.gap, 13, 'right', 'middle', 700); },
+  drawB(o) { const g = o.g, W = o.w, H = o.h, ax = axes(g, W, H, { x0: 0, x1: 4000, y0: 0, y1: 30, xl: '熔点 / ℃', yl: 'α / (10⁻⁶ /K,示意)' }); [['金刚石', 3500, 1.2], ['Si', 1415, 4.2], ['Sn', 232, 22]].forEach(([n, x, y], i) => { dot(g, ax.X(x), ax.Y(y), 7, [C.accent, C.c2, C.gap][i]); txt(g, `${n}(${x} ℃)`, ax.X(x) + 10, ax.Y(y) - 10, C.ink, 12, 'left', 'middle', 700); }); curve(g, x => 4.5e4 / (x + 800) * 0.9, 0, 4000, ax.X, ax.Y, C.muted, 1.6, [5, 3], 60); txt(g, '结合力↑ → α↓', ax.X(3900), ax.Y(8), C.muted, 12.5, 'right'); }
+});
+
+/* ===================== ⑨ 多晶体与复合材料 ===================== */
+function turner(a1, a2, K1, K2, v2, rho1 = 1, rho2 = 1) { const v1 = 1 - v2; return (a1 * K1 * v1 + a2 * K2 * v2) / (K1 * v1 + K2 * v2); }
+function kerner(a1, a2, K1, K2, G1, v2) { const v1 = 1 - v2; return v1 * a1 + v2 * a2 + v1 * v2 * (a2 - a1) * (K2 - K1) / (v1 * K1 + v2 * K2 + 3 * K1 * K2 / (4 * G1)); }
+STEPS.push({ tab: ['⑨ 多晶与复合材料', '热失配 · 特纳 · 克尔纳'], aT: '两相复合材料的热膨胀系数随第二相体积分数', aS: '灰虚 = 简单加权平均;蓝 = 特纳(忽略界面剪应力);红 = 克尔纳(考虑剪应力);两者在含量很少或很多时接近', bT: '冷却过程中两相的内应力 σ_i = K_i(ᾱ_v − α_vi)ΔT', bS: '正 = 拉应力,负 = 压应力;各相内应力按体积加权相加为零',
+  enter() { P.a9a = 8.8; P.a9b = 4.7; P.k9a = 240; P.k9b = 220; P.v9 = 0.3; P.dT9 = -1000; syncCtl(); },
+  ctl: [['a9a', '基体 α₁ / (10⁻⁶/K)', 0.5, 20, 0.1, f1], ['a9b', '第二相 α₂ / (10⁻⁶/K)', 0.5, 20, 0.1, f1], ['k9a', '基体体积模量 K₁ / GPa', 20, 500, 5, v => v], ['k9b', '第二相体积模量 K₂ / GPa', 20, 500, 5, v => v], ['v9', '第二相体积分数 V₂', 0.02, 0.98, 0.01, f2], ['dT9', '温度变化 ΔT / K(降温为负)', -1500, 1500, 10, v => v]],
+  lesson() { const a1 = P.a9a, a2 = P.a9b, K1 = +P.k9a, K2 = +P.k9b, G1 = 0.6 * K1, v2 = +P.v9, v1 = 1 - v2, tu = turner(a1, a2, K1, K2, v2), ke = kerner(a1, a2, K1, K2, G1, v2), dT = +P.dT9, avT = 3 * tu * 1e-6, s1 = K1 * 1e3 * (avT - 3 * a1 * 1e-6) * dT, s2 = K2 * 1e3 * (avT - 3 * a2 * 1e-6) * dT;
+    return `<h3>⑨ 多晶体和复合材料的热膨胀(4.2.4)</h3>
+<p>实际无机材料都是多晶体或由几种晶体和玻璃相组成的复合体。各向同性晶体组成的多晶体 α 与单晶相同;若晶体各向异性,或复合材料各相 α 不同,烧成后冷却过程会因${T('热失配')}产生局部内应力。各相热膨胀不匹配产生的内应力:</p>
+<div class="eq">σ_i = K_i(ᾱ_v − α_vi)ΔT  (4.37)   ᾱ_v = 复合体平均体积膨胀系数,α_vi = 第 i 相,ΔT 从应力松弛状态算起,K 体积模量</div>
+<p>各相 α 或晶粒不同方向 α 相差很大时,热失配内应力甚至使坯体出现微裂纹,所以设计复合材料应尽量使各相 α 彼此相当。微裂纹还造成 α <b>测试结果滞后</b>:多晶 TiO₂ 冷却时因各向异性出现微裂纹,加热测 α 时裂纹趋于愈合,故低温下测得的值比单晶低很多;1273 K 以上微裂纹已闭合,与单晶趋于一致。极端例子石墨:单晶 ⊥c 轴 ≈ 1、∥c 轴 ≈ 27 × 10⁻⁶/K,而多晶石墨低温线膨胀系数只有 (1–3) × 10⁻⁶/K。微裂纹最常出现在晶界,大晶粒样品中最显著(内应力与晶粒尺寸有关)。</p>
+<p>宏观上各部分内应力之和为零:ΣK_i V_i(ᾱ_v − α_vi)ΔT = 0(4.38),代入 V_i = w_i/ρ_i 得${T('特纳公式')}:</p>
+<div class="eq">ᾱ = Σ(α_i K_i w_i/ρ_i)/Σ(K_i w_i/ρ_i)(以体积分数 V_i 则为 Σα_iK_iV_i/ΣK_iV_i)  (4.40)</div>
+<p>特纳公式假设内应力是纯拉(压)应力、忽略界面剪应力;考虑剪切模量 G 之后得${T('克尔纳公式')}(4.41,两相):</p>
+<div class="eq">ᾱ = V₁α₁ + V₂α₂ + V₁V₂(α₂ − α₁)(K₂ − K₁)/[V₁K₁ + V₂K₂ + 3K₁K₂/(4G₁)]</div>
+<p>书中图 4.11:两个公式在第二相很少或很多时相差不大,特纳略低;两相含量相当时特纳明显低于克尔纳。对大多数第二相不太多的材料,与实验偏差并不明显。含易发生晶型转变的组分时(图 4.12:含方石英的坯体 A 在 180–270 ℃,含石英的坯体 B 在 573 ℃ 附近),α 会出现不均匀变化。均匀气孔可看成一相,但空气体积模量很小,对 α 影响可忽略。</p>
+<div class="eq">当前 V₂ = ${f2(v2)}:线性平均 ${f2(v1 * a1 + v2 * a2)},特纳 ${f2(tu)},克尔纳 ${f2(ke)}(× 10⁻⁶/K,G₁ 取 0.6K₁ 近似)
+ΔT = ${dT} K:σ₁ = ${s1.toFixed(0)} MPa,σ₂ = ${s2.toFixed(0)} MPa(${dT < 0 ? (s1 > 0 ? '基体受拉' : '基体受压') : ''}),V₁σ₁ + V₂σ₂ = ${(v1 * s1 + v2 * s2).toFixed(2)} ≈ 0 ✓</div>
+<p>说明:式 (4.41) 在扫描件中公式乱码,这里按标准的克尔纳形式重写(书中给的就是这个形式的体积模量版本),用特纳/克尔纳数值趋势与书中叙述对照了一下(特纳 ≤ 克尔纳)。</p>`; },
+  drawA(o) { const g = o.g, W = o.w, H = o.h, a1 = P.a9a, a2 = P.a9b, K1 = +P.k9a, K2 = +P.k9b, G1 = 0.6 * K1, lo = Math.min(a1, a2), hi = Math.max(a1, a2), ax = axes(g, W, H, { x0: 0, x1: 1, y0: Math.max(0, lo - 1), y1: hi + 1, xl: '第二相体积分数 V₂', yl: 'ᾱ / (10⁻⁶ /K)' });
+    curve(g, v => (1 - v) * a1 + v * a2, 0, 1, ax.X, ax.Y, C.muted, 1.6, [5, 3]); curve(g, v => turner(a1, a2, K1, K2, v), 0, 1, ax.X, ax.Y, C.accent, 2.8); curve(g, v => kerner(a1, a2, K1, K2, G1, v), 0, 1, ax.X, ax.Y, C.gap, 2.8);
+    txt(g, '特纳', ax.X(0.82), ax.Y(turner(a1, a2, K1, K2, 0.82)) + (a1 > a2 ? 16 : -16), C.accent, 12.5, 'center', 'middle', 700); txt(g, '克尔纳', ax.X(0.82), ax.Y(kerner(a1, a2, K1, K2, G1, 0.82)) + (a1 > a2 ? -16 : 16), C.gap, 12.5, 'center', 'middle', 700); const v = +P.v9; dot(g, ax.X(v), ax.Y(turner(a1, a2, K1, K2, v)), 5, C.accent); dot(g, ax.X(v), ax.Y(kerner(a1, a2, K1, K2, G1, v)), 5, C.gap); },
+  drawB(o) { const g = o.g, W = o.w, H = o.h, a1 = P.a9a, a2 = P.a9b, K1 = +P.k9a, K2 = +P.k9b, dT = +P.dT9, v2 = +P.v9, tu = turner(a1, a2, K1, K2, v2), avT = 3 * tu * 1e-6, s1 = K1 * 1e3 * (avT - 3 * a1 * 1e-6) * dT, s2 = K2 * 1e3 * (avT - 3 * a2 * 1e-6) * dT, mx = Math.max(10, Math.abs(s1), Math.abs(s2));
+    bars(g, 60, 60, W - 120, H - 120, [['基体 1(' + ((1 - v2) * 100).toFixed(0) + '%)', s1, s1 > 0 ? C.gap : C.accent], ['第二相 2(' + (v2 * 100).toFixed(0) + '%)', s2, s2 > 0 ? C.gap : C.accent]], ' MPa', '内应力(正 = 拉,负 = 压)', mx); }
+});
+
+/* ===================== ⑩ 釉层 ===================== */
+STEPS.push({ tab: ['⑩ 陶瓷釉层的热膨胀', '预压应力 · 龟裂 · 剥落'], aT: '釉层 + 坯体截面:冷却过程中釉层受力', aS: '黄 = 釉(上薄层);灰 = 坯体;箭头 = 釉层内应力方向(向内 = 压,向外 = 拉);厚度已放大', bT: '釉层应力随 α 差(釉 α_釉 − 坯 α_坯)的变化', bS: '釉层应力 σ_釉 ∝ E(T₀ − T)(α_釉 − α_坯):负 = 压(有益),正 = 拉(过大龟裂);α_釉 比坯小得太多还可能剥落',
+  enter() { P.da10 = 2; P.dT10 = 500; P.j10 = 0.1; P.w10 = 0; P.E10 = 70; syncCtl(); },
+  ctl: [['da10', 'α_坯 − α_釉 / (10⁻⁶/K)', -4, 6, 0.1, f1], ['dT10', 'T₀ − T 冷却温差 / K', 100, 900, 10, v => v], ['j10', '釉层/坯体厚度比 j', 0.02, 0.4, 0.01, f2], ['E10', '釉的弹性模量 E / GPa', 40, 120, 5, v => v], ['w10', '坯体吸湿膨胀 ε / 10⁻⁴', 0, 8, 0.1, f1]],
+  lesson() { const f = 1 - 3 * P.j10 + 6 * P.j10 * P.j10, s = P.E10 * 1e3 * f * (+P.dT10 * (-P.da10 * 1e-6) + P.w10 * 1e-4); return `<h3>⑩ 陶瓷品表面釉层的热膨胀系数(4.2.5)</h3>
+<p>陶瓷与金属封接时,要尽量使二者 α 接近;但对一般陶瓷制品,考虑表面釉层的 α 不一定按这个原则——实践证明,<b>釉的 α 适当小于坯体的 α 时制品力学强度提高</b>。原因:烧成后冷却过程中,α_釉 比坯小,釉层收缩比坯体小(相对地被坯体“拉着”收缩),使釉层中存在压应力;均匀分布的预压应力(${T('釉层预压应力')})能明显提高脆性材料的强度,同时抑制釉层微裂纹的发生并阻碍其发展,因而强度提高。反之 α_釉 &gt; α_坯 时釉层受张应力,不利于强度,过大的张应力还会使釉层<b>龟裂</b>;釉的 α 也不能比坯小得太多,否则会使釉层<b>剥落</b>。</p>
+<p>考虑无限大的上釉陶瓷平板,釉层对坯体厚度比为 j,从应力松弛状态温度 T₀(釉软化温度范围内)逐渐降温(习惯以正应力表示张应力):</p>
+<div class="eq">σ_釉 = E (T₀ − T)(α_釉 − α_坯)(1 − 3j + 6j²)  (4.42a)    坯体应力 σ_坯 ≈ −j·σ_釉(由力平衡,书中 (4.42b))
+圆柱体薄釉样品:用 A、A_坯、A_釉(总、坯、釉截面积)代替厚度比,形式相同 (4.43)</div>
+<div class="eq">当前 Δα = α_坯 − α_釉 = ${f1(P.da10)} × 10⁻⁶/K,冷却 ${P.dT10} K,j = ${f2(P.j10)}(因子 ${f2(f)}):σ_釉 = ${s.toFixed(0)} MPa(${s < 0 ? '压应力 —— 有利' : s > 0 ? '张应力 —— 不利' : '零'})</div>
+<p><b>吸湿</b>:坯体吸湿体积膨胀会降低釉层中的压应力,某些不够致密的制品时间长了釉层压应力甚至转化为张应力,造成釉层龟裂(精陶产品中较常见)。把“吸湿膨胀 ε”拉到 8 × 10⁻⁴ 看看压应力怎样被抵消。</p>
+<p>说明:式 (4.42)–(4.43) 在扫描件上符号和 j 的因子识别不全,上面是按“釉薄时 σ ≈ EΔTΔα”核对过的写法;坯体应力按力平衡给出。临界的龟裂/剥落应力范围图里是示意阈值,书中没有给数值。</p>`; },
+  drawA(o) { const g = o.g, W = o.w, H = o.h, j = P.j10, f = 1 - 3 * j + 6 * j * j, s = P.E10 * 1e3 * f * (+P.dT10 * (-P.da10 * 1e-6) + P.w10 * 1e-4), hb = H * 0.42, hg = clamp(hb * j * 3, 8, H * 0.18), x0 = 50, x1 = W - 50, yb = H * 0.5, ct = s < 0 ? C.accent : C.gap;
+    g.fillStyle = alpha(C.muted, 0.3); g.fillRect(x0, yb, x1 - x0, hb); g.strokeStyle = C.muted; g.lineWidth = 1.5; g.strokeRect(x0, yb, x1 - x0, hb); g.fillStyle = alpha('#E8B93A', 0.65); g.fillRect(x0, yb - hg, x1 - x0, hg); g.strokeStyle = '#B8860B'; g.lineWidth = 1.8; g.strokeRect(x0, yb - hg, x1 - x0, hg);
+    const an = Math.min(1, Math.abs(s) / 150), L = 26 + 40 * an; if (Math.abs(s) > 1) for (let i = 0; i < 4; i++) { const y = yb - hg / 2; if (s < 0) { arrow(g, x0 + 4, y + (i % 2 ? 4 : -4), x0 + 4 + L, y + (i % 2 ? 4 : -4), ct, 2.4); arrow(g, x1 - 4, y + (i % 2 ? 4 : -4), x1 - 4 - L, y + (i % 2 ? 4 : -4), ct, 2.4); i = 4; } else { arrow(g, x0 + L, y, x0 - 6, y, ct, 2.6); arrow(g, x1 - L, y, x1 + 6, y, ct, 2.6); i = 4; } }
+    txt(g, '釉层', W / 2, yb - hg - 12, '#B8860B', 13, 'center', 'bottom', 700); txt(g, '坯体', W / 2, yb + hb / 2, C.ink, 13, 'center', 'middle', 600); txt(g, `σ_釉 = ${s.toFixed(0)} MPa(${s < -1 ? '压' : s > 1 ? '拉' : '≈ 0'})`, W / 2, 30, ct, 15, 'center', 'middle', 700);
+    if (s > 40) pill(g, '张应力过大 → 龟裂', W / 2, H - 28, C.gap, 'center', 14); else if (s < -250) pill(g, '压应力过大 → 剥落', W / 2, H - 28, C.gap, 'center', 14); else if (s < -10) pill(g, '预压应力 → 强度提高', W / 2, H - 28, C.accent, 'center', 14); },
+  drawB(o) { const g = o.g, W = o.w, H = o.h, j = P.j10, f = 1 - 3 * j + 6 * j * j, ax = axes(g, W, H, { x0: -4, x1: 6, y0: -300, y1: 150, xl: 'α_坯 − α_釉 / (10⁻⁶/K)', yl: 'σ_釉 / MPa' }), sg = d => P.E10 * 1e3 * f * (+P.dT10 * (-d * 1e-6) + P.w10 * 1e-4);
+    g.fillStyle = alpha(C.gap, 0.1); g.fillRect(ax.X(-4), ax.Y(150), ax.X(6) - ax.X(-4), ax.Y(40) - ax.Y(150)); g.fillStyle = alpha(C.gap, 0.1); g.fillRect(ax.X(-4), ax.Y(-250), ax.X(6) - ax.X(-4), ax.Y(-300) - ax.Y(-250)); g.fillStyle = alpha(C.accent, 0.1); g.fillRect(ax.X(-4), ax.Y(-10), ax.X(6) - ax.X(-4), ax.Y(-250) - ax.Y(-10));
+    txt(g, '龟裂区', ax.X(-3.8), ax.Y(120), C.gap, 12, 'left'); txt(g, '剥落区(示意阈值)', ax.X(-3.8), ax.Y(-285), C.gap, 12, 'left'); txt(g, '预压应力区', ax.X(5.9), ax.Y(-130), C.accent, 12, 'right'); curve(g, sg, -4, 6, ax.X, ax.Y, C.ink, 2.8); ln(g, ax.X(-4), ax.Y(0), ax.X(6), ax.Y(0), C.muted, 1.2); dot(g, ax.X(clamp(P.da10, -4, 6)), ax.Y(clamp(sg(P.da10), -300, 150)), 6, C.gap); }
+});
+
+/* ================= 框架 ================= */
+let cur = 0;
+$('tabs').innerHTML = STEPS.map((s, i) => `<button class="tab" data-s="${i}" aria-pressed="${i === 0}">${s.tab[0]}<small>${s.tab[1]}</small></button>`).join('');
+$('tabs').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (b) setStep(+b.dataset.s); });
+function setStep(i) {
+  cur = i; const s = STEPS[i];
+  document.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.s === i)));
+  $('aTitle').textContent = s.aT; $('aSub').textContent = s.aS; $('bTitle').textContent = s.bT; $('bSub').textContent = s.bS;
+  if (typeof refreshLesson === 'function') refreshLesson(); else $('lesson').innerHTML = s.lesson(); if (typeof buildOps === 'function') buildOps(); if (s.enter) s.enter.call(s);
+  $('ctl').innerHTML = (s.ctl || []).map(([k, l, mn, mx, st]) => `<div class="field"><label for="c_${k}">${l}</label><output id="o_${k}"></output><input id="c_${k}" data-k="${k}" type="range" min="${mn}" max="${mx}" step="${st}"></div>`).join('');
+  $('btns').innerHTML = (s.btn || []).map(([l], j) => `<button class="btn" data-b="${j}">${l}</button>`).join('');
+  $('read').hidden = true;
+  syncCtl();
+}
+$('ctl').addEventListener('input', e => { const k = e.target.dataset.k; if (!k) return; P[k] = +e.target.value; if (k === 'a' || k === 'xi') getJ(); P.wanAuto = false; P.siAuto = false; if (k === 'pathS') P.playing = false; syncCtl(); });
+$('btns').addEventListener('click', e => { const b = e.target.closest('[data-b]'); if (!b) return; STEPS[cur].btn[+b.dataset.b][1](); });
+function syncCtl(quiet) { (STEPS[cur].ctl || []).forEach(([k, , , , , f]) => { const el = $('c_' + k); if (!el) return; if (!quiet || document.activeElement !== el) el.value = P[k]; $('o_' + k).textContent = f(P[k]); }); }
+$('cvA').addEventListener('click', e => { const s = STEPS[cur]; if (!s.click) return; const r = e.currentTarget.getBoundingClientRect(); s.click.call(s, e.clientX - r.left, e.clientY - r.top); });
+
+{ const c = $('cvA'); let dn = false;
+  const at = e => { const r = c.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  c.addEventListener('pointerdown', e => { const s = STEPS[cur]; if (!s.drag) return; dn = true; c.setPointerCapture(e.pointerId); s.drag.call(s, ...at(e)); });
+  c.addEventListener('pointermove', e => { const s = STEPS[cur]; c.style.cursor = s.drag ? 'crosshair' : 'default'; if (dn && s.drag) s.drag.call(s, ...at(e)); });
+  c.addEventListener('pointerup', () => dn = false); c.addEventListener('pointercancel', () => dn = false); }
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(0.1, Math.max(0, (now - last) / 1000)); last = now; P.t += dt;
+  const s = STEPS[cur]; if (s.tick) s.tick.call(s, dt);
+  if (cvs.cvA.w) s.drawA.call(s, begin('cvA')); if (cvs.cvB.w) s.drawB.call(s, begin('cvB'));
+  requestAnimationFrame(frame);
+}
+const themeRefresh = () => readColors();
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', themeRefresh);
+new MutationObserver(themeRefresh).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+readColors(); setStep(0); requestAnimationFrame(frame);
+
+var refreshLesson = function () { $('lesson').innerHTML = STEPS[cur].lesson(); };
+$('ctl').addEventListener('input', e => { if (e.target.dataset.k) refreshLesson(); });
+window.sim = { P, STEPS, setStep, cvD, cvE, meanX, turner, kerner };
+})();
+</script>
+
+</body>
+</html>
